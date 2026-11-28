@@ -13,7 +13,7 @@ from services.translation_service import (
 app = FastAPI(
     title="CUSMA Trade Assistant",
     description=(
-        "Development environment for the "
+        "Production environment for the "
         "CUSMA conversational agent"
     ),
     version="0.6.0",
@@ -50,7 +50,7 @@ class ChatResponse(BaseModel):
 def health():
     return {
         "status": "healthy",
-        "environment": "dev",
+        "environment": "production",
         "version": "0.6.0",
     }
 
@@ -69,7 +69,7 @@ def chat(request: ChatRequest):
     except UnsupportedLanguageError as error:
         return ChatResponse(
             response=str(error),
-            environment="dev",
+            environment="production",
             version="0.6.0",
             result=None,
             detected_language=(
@@ -104,7 +104,7 @@ def chat(request: ChatRequest):
                     "The selected response language "
                     "is not currently supported."
                 ),
-                environment="dev",
+                environment="production",
                 version="0.6.0",
                 result=None,
                 detected_language=(
@@ -145,7 +145,7 @@ def chat(request: ChatRequest):
 
     return ChatResponse(
         response=response_text,
-        environment="dev",
+        environment="production",
         version="0.6.0",
         result=answer["result"],
         detected_language=(
